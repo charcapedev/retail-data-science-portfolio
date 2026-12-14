@@ -104,7 +104,37 @@ const ejes = {
 
 // ================= Parte 1 · Problema =================
 {
-  const s = lamina("CONTENIDO", "1 · Problema", "1 · PROBLEMA · CONTEXTO", "Perdemos S/ 10 MM al año por reponer a ciegas", "fade");
+  const s = lamina("CONTENIDO", "1 · Problema", "1 · PROBLEMA · CONTEXTO", "Alimentos Horizonte: vender más, inmovilizar menos", "fade");
+  tarjeta(s, 0.6, 1.95, 5.9, 3.65, "La empresa");
+  s.addText("LA EMPRESA", { x: 0.9, y: 2.15, w: 5.3, h: 0.35, fontSize: 13, bold: true, color: C.accent1, charSpacing: 1, margin: 0, isTextBox: true, objectName: "Empresa etiqueta" });
+  s.addText("Fabricante de alimentos envasados", { x: 0.9, y: 2.55, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Empresa giro" });
+  s.addText("Vende a", { x: 0.9, y: 3.2, w: 5.3, h: 0.3, fontSize: 14, color: C.accent6, margin: 0, isTextBox: true, objectName: "Canales etiqueta" });
+  [["Supermercados", 1.75], ["Mayoristas", 1.45], ["Canal tradicional", 1.9]].reduce((x, [c, w]) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 3.55, w, h: 0.45, rectRadius: 0.22, fill: { color: C.background1 }, line: { color: C.accent1, width: 1 }, objectName: "Canal " + c });
+    s.addText(c, { x, y: 3.55, w, h: 0.45, fontSize: 14, bold: true, color: C.accent1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Canal " + c + " texto" });
+    return x + w + 0.15;
+  }, 0.9);
+  s.addText([{ text: "Estrategia: ", options: { bold: true, color: C.text2 } }, { text: "margen y disponibilidad", options: { color: C.text1 } }],
+    { x: 0.9, y: 4.25, w: 5.3, h: 0.4, fontSize: 17, margin: 0, isTextBox: true, objectName: "Estrategia" });
+  s.addText([{ text: "Sell-out: ", options: { bold: true, color: C.accent2 } }, { text: "información incompleta y desigual por canal", options: { color: C.text1 } }],
+    { x: 0.9, y: 4.75, w: 5.3, h: 0.65, fontSize: 17, margin: 0, valign: "top", isTextBox: true, objectName: "Sell-out" });
+
+  s.addText("TRES PROYECTOS COMPITEN POR LOS MISMOS RECURSOS", { x: 6.9, y: 1.95, w: 5.8, h: 0.35, fontSize: 13, bold: true, color: C.accent1, charSpacing: 1, margin: 0, isTextBox: true, objectName: "Proyectos etiqueta" });
+  const proyectos = [["Demand & Sell-out", "Base de decisiones: integra sell-in, sell-out, inventario y promociones"], ["Forecasting + reposición", "Optimización operativa: quiebres, merma y rotación"], ["Promociones inteligentes", "Crecimiento rentable: uplift y margen incremental"]];
+  proyectos.forEach(([t, d], i) => {
+    const y = 2.45 + i * 1.07;
+    circulo(s, 6.9, y + 0.12, i + 1, C.accent1, "Proyecto " + (i + 1));
+    s.addText([{ text: t, options: { bold: true, color: C.text2, fontSize: 18, breakLine: true } }, { text: d, options: { color: C.text1, fontSize: 14 } }],
+      { x: 7.65, y, w: 5.05, h: 0.95, valign: "top", margin: 0, paraSpaceAfter: 2, isTextBox: true, objectName: "Proyecto " + t });
+  });
+
+  tarjeta(s, 0.6, 5.85, 12.1, 0.85, "Dilema", C.text2);
+  s.addText([{ text: "DILEMA  ", options: { bold: true, color: C.accent5, charSpacing: 1 } }, { text: "¿Invertir primero en datos confiables, predicción de demanda u optimización comercial?", options: { color: C.background1 } }],
+    { x: 0.9, y: 5.85, w: 11.6, h: 0.85, fontSize: 19, valign: "middle", margin: 0, isTextBox: true, objectName: "Dilema texto" });
+  s.addNotes("Expositor 1 (30 s). Alimentos Horizonte fabrica alimentos envasados y vende a supermercados, mayoristas y canal tradicional. Su estrategia es margen y disponibilidad: vender más sin inmovilizar inventario. Pero el sell-out, lo que realmente compra el consumidor, llega incompleto y desigual por canal. Hoy tres proyectos compiten por los mismos recursos: un Data Product de Demand & Sell-out, forecasting con reposición y promociones inteligentes. El dilema es cuál financiar primero.");
+}
+{
+  const s = lamina("CONTENIDO", "1 · Problema", "1 · PROBLEMA · CONTEXTO", "Perdemos S/ 10 MM al año por reponer a ciegas", "push");
   const items = [["S/ 8 MM", "en ventas perdidas por quiebres de stock", C.accent2], ["S/ 2 MM", "en merma y productos vencidos", C.accent2], ["9.4 %", "de error semanal del método actual de reposición", C.accent1]];
   items.forEach(([v, e, col], i) => {
     const x = 0.6 + i * 4.1;
@@ -112,7 +142,7 @@ const ejes = {
     cifra(s, x + 0.35, 3.1, 3.1, v, e, col, 54);
   });
   s.addText("Ventas y merma: caso Alimentos Horizonte. Error: medido con sell-out real de 54 tiendas.", { x: 0.6, y: 6.1, w: 12, h: 0.4, fontSize: 12, color: C.accent6, margin: 0, isTextBox: true, objectName: "Fuente" });
-  s.addNotes("Expositor 1 (40 s). Cada año perdemos 8 millones de soles en ventas porque la góndola está vacía cuando el cliente llega, y 2 millones en productos que vencen sin venderse. Los dos problemas vienen de la misma decisión: cuánto reponer. Y el método actual se equivoca en 9.4 % de lo que vendemos cada semana.");
+  s.addNotes("Expositor 1 (30 s). Cada año perdemos 8 millones de soles en ventas porque la góndola está vacía cuando el cliente llega, y 2 millones en productos que vencen sin venderse. Los dos problemas vienen de la misma decisión: cuánto reponer. Y el método actual se equivoca en 9.4 % de lo que vendemos cada semana.");
 }
 {
   const s = lamina("CONTENIDO", "1 · Problema", "1 · PROBLEMA · TENSIÓN", "Tres áreas sufren el mismo problema desde ángulos distintos", "push");
@@ -127,7 +157,7 @@ const ejes = {
   tarjeta(s, 0.6, 5.2, 12.1, 1.1, "Decisión que falla", C.text2);
   s.addText([{ text: "La decisión que falla: ", options: { bold: true, color: C.accent5 } }, { text: "cuánto reponer de cada familia, en cada tienda, cada semana", options: { color: C.background1 } }],
     { x: 0.95, y: 5.2, w: 11.4, h: 1.1, fontSize: 20, valign: "middle", margin: 0, isTextBox: true, objectName: "Decisión texto" });
-  s.addNotes("Expositor 1 (40 s). Comercial pierde ventas y pide más promociones. Supply Chain repone con promedios sin ver el sell-out. Finanzas ve stock inmovilizado. Cada área optimiza lo suyo y perjudica a las demás. El problema común es una sola decisión: cuánto reponer de cada familia en cada tienda, cada semana.");
+  s.addNotes("Expositor 1 (30 s). Comercial pierde ventas y pide más promociones. Supply Chain repone con promedios sin ver el sell-out. Finanzas ve stock inmovilizado. Cada área optimiza lo suyo y perjudica a las demás. El problema común es una sola decisión: cuánto reponer de cada familia en cada tienda, cada semana.");
 }
 {
   const s = lamina("CONTENIDO", "1 · Problema", "1 · PROBLEMA · TENSIÓN", "Reponemos con un promedio que ignora cómo compra la gente", "push");
@@ -145,7 +175,7 @@ const ejes = {
   cifra(s, 8.6, 2.1, 4.1, "+38 %", "de venta en un feriado nacional", C.accent1, 40);
   cifra(s, 8.6, 3.75, 4.1, "+14 %", "el último día del mes, día de pago", C.accent1, 40);
   cifra(s, 8.6, 5.4, 4.1, "−15 %", "los jueves", C.accent4, 40);
-  s.addNotes("Expositor 1 (40 s). Con dos años de sell-out real de 54 supermercados vemos que la demanda tiene patrones claros: el fin de semana se vende casi 25 % más, el jueves 15 % menos, los días de pago y los feriados también suben. Un promedio del último mes no ve nada de eso. Ese es el problema que la solución resuelve. Le paso la palabra a mi compañero.");
+  s.addNotes("Expositor 1 (30 s). Con dos años de sell-out real de 54 supermercados vemos que la demanda tiene patrones claros: el fin de semana se vende casi 25 % más, el jueves 15 % menos, los días de pago y los feriados también suben. Un promedio del último mes no ve nada de eso. Ese es el problema que la solución resuelve. Le paso la palabra a mi compañero.");
 }
 
 // ================= Parte 2 · Solución =================
